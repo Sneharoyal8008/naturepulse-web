@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live map dashboard — NaturePulse</title>
+  <meta name="description" content="See nearby wildlife and pollution incidents on a live map with recent activity from citizens around you.">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <main class="main">
+      <div class="content">
+        <div class="grid kpis" id="kpis"></div>
+
+        <div class="split">
+          <section class="card map-wrap">
+            <div class="map-toolbar">
+              <div class="search">
+                <input id="placeSearch" type="search" placeholder="Search a place (e.g. Bellandur Lake)">
+              </div>
+              <button class="btn ghost sm" id="searchBtn">Search</button>
+              <button class="btn ghost sm" id="locateBtn">📍 My location</button>
+              <select id="radius" style="width:auto">
+                <option value="5">5 km</option>
+                <option value="10">10 km</option>
+                <option value="25" selected>25 km</option>
+                <option value="50">50 km</option>
+                <option value="200">200 km</option>
+              </select>
+              <div class="seg" id="typeSeg">
+                <button data-type="" class="on">All</button>
+                <button data-type="wildlife">Wildlife</button>
+                <button data-type="pollution">Pollution</button>
+              </div>
+            </div>
+            <div id="map"></div>
+            <div class="map-legend">
+              <span><span class="legend-dot wild"></span>Wildlife incident</span>
+              <span><span class="legend-dot poll"></span>Pollution incident</span>
+              <span class="faint" id="mapCount"></span>
+            </div>
+          </section>
+
+          <aside class="card" id="selectedPanel">
+            <div class="card-head"><h3>Incident details</h3></div>
+            <div class="card-body" id="selectedBody">
+              <p class="muted">Select a marker on the map or an item from recent activity to preview the incident here.</p>
+            </div>
+          </aside>
+        </div>
+
+        <section class="card">
+          <div class="card-head">
+            <h3>Nearby &amp; recent activity</h3>
+            <div class="grow"></div>
+            <span class="faint" id="activityMeta"></span>
+          </div>
+          <div class="activity scroll-y" id="activity">
+            <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <a class="fab" href="add-report.html">＋ Add Report</a>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

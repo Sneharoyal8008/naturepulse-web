@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NaturePulse — Citizen Wildlife &amp; Pollution Reporting</title>
+  <meta name="description" content="NaturePulse lets citizens report wildlife and pollution incidents on a live map, track status and get nearby alerts.">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Entry point: send signed-in users to the map dashboard, everyone else to login.
+    location.replace(localStorage.getItem('np_token') ? 'dashboard.html' : 'login.html');
+  </script>
+</head>
+<body>
+  <div class="empty"><div class="big">🌿</div><p>Loading NaturePulse…</p></div>
+</body>
+</html>

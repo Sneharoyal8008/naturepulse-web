@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your profile — NaturePulse</title>
+<meta name="description" content="Update your NaturePulse profile, photo, alert preferences and password.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app"><main class="main"><div class="content">
+  <div class="split">
+    <section class="card pad" id="profileViewCard">
+      <div class="profile-hero">
+        <img id="heroAvatar" class="avatar-xl" alt="Profile photo" src="https://i.pravatar.cc/150?img=12">
+        <div class="grow">
+          <div class="faint">Profile</div>
+          <h2 id="profileName">Citizen</h2>
+          <div class="meta-line"><span class="chip ghost" id="profileRole">Citizen</span><span class="chip ghost" id="profileReports">0 reports</span></div>
+        </div>
+        <div class="inline">
+          <button class="btn ghost sm" type="button" id="editProfileBtn">Edit profile</button>
+          <button class="btn ghost sm" type="button" id="editPasswordBtn">Update password</button>
+        </div>
+      </div>
+      <div class="profile-summary-grid">
+        <div class="summary-card">
+          <div class="faint">Email</div><div id="profileEmail">—</div>
+        </div>
+        <div class="summary-card">
+          <div class="faint">Location</div><div id="profileLocation">—</div>
+        </div>
+        <div class="summary-card">
+          <div class="faint">Joined</div><div id="profileJoined">—</div>
+        </div>
+      </div>
+      <div class="card pad soft-panel profile-about">
+        <h3>About</h3>
+        <p id="profileBio" class="muted">—</p>
+      </div>
+    </section>
+
+    <section class="card pad hidden" id="profileEditCard">
+      <div class="inline profile-head-row">
+        <h2>Edit profile</h2>
+        <button class="btn ghost sm" type="button" id="cancelProfileBtn">Back</button>
+      </div>
+      <div id="alert" class="alert error hidden"></div>
+      <form id="profileForm" novalidate>
+        <div class="inline profile-avatar-row">
+          <img id="avatar" class="avatar-lg" alt="Profile photo" src="https://i.pravatar.cc/150?img=12">
+          <div class="profile-avatar-field">
+            <div class="field"><label for="avatarUrl">Profile photo</label>
+              <input id="avatarUrl" type="url" placeholder="https://…"></div>
+            <div class="field">
+              <label for="avatarFile">Upload photo</label>
+              <input id="avatarFile" type="file" accept="image/*">
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="name">Full name</label><input id="name" type="text" required></div>
+          <div class="field"><label for="email">Email</label><input id="email" type="email" disabled></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="phone">Phone number</label><input id="phone" type="tel"></div>
+          <div class="field"><label for="city">City</label><input id="city" type="text"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="region">Region / State</label><input id="region" type="text"></div>
+          <div class="field"><label for="radius">Alert radius (km)</label><input id="radius" type="number" min="1" max="200"></div>
+        </div>
+        <div class="field"><label for="bio">About you</label><textarea id="bio" maxlength="500"></textarea></div>
+        <label class="checkline"><input id="notifyNearby" type="checkbox"> Notify me about incidents near my area</label>
+        <label class="checkline"><input id="notifyStatus" type="checkbox"> Notify me when my report status changes</label>
+        <button class="btn" type="submit">Save changes</button>
+      </form>
+    </section>
+
+    <aside class="grid">
+      <section class="card pad">
+        <h3>Account</h3>
+        <div class="faint">Joined</div><div id="joined" class="profile-metric">—</div>
+        <div class="faint">Role</div><div id="role" class="profile-metric">—</div>
+        <div class="faint">Reports submitted</div><div id="reportsCount">0</div>
+        <a class="btn ghost sm profile-link" href="my-reports.html">View my reports</a>
+      </section>
+      <section class="card pad hidden" id="passwordEditCard">
+        <div class="inline profile-head-row">
+          <h3>Change password</h3>
+          <button class="btn ghost sm" type="button" id="cancelPasswordBtn">Back</button>
+        </div>
+        <div id="pwAlert" class="alert error hidden"></div>
+        <form id="passwordForm" novalidate>
+          <div class="field"><label for="currentPassword">Current password</label><input id="currentPassword" type="password" required></div>
+          <div class="field"><label for="newPassword">New password</label><input id="newPassword" type="password" required></div>
+          <button class="btn ghost" type="submit">Update password</button>
+        </form>
+      </section>
+    </aside>
+  </div>
+</div></main></div>
+<a class="fab" href="add-report.html">＋ Add Report</a>
+<script src="js/api.js"></script><script src="js/app.js"></script><script src="js/profile.js"></script>
+</body></html>

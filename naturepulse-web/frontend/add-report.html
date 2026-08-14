@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Report an incident — NaturePulse</title>
+  <meta name="description" content="Report a wildlife or pollution incident with a photo, description and exact map location.">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <main class="main">
+      <div class="content">
+        <div id="alert" class="alert error hidden"></div>
+        <div class="split">
+          <section class="card pad">
+            <h2>Incident details</h2>
+            <p class="muted">Tell your neighbours what you saw. Clear photos and accurate locations help responders act faster.</p>
+            <form id="reportForm" novalidate>
+              <div class="field">
+                <label>Incident type</label>
+                <div class="type-picker">
+                  <div class="type-opt wildlife on" data-type="wildlife">
+                    <div class="t">🦌 Wildlife</div>
+                    <div class="d">Sightings, injured animals, conflict</div>
+                  </div>
+                  <div class="type-opt pollution" data-type="pollution">
+                    <div class="t">🏭 Pollution</div>
+                    <div class="d">Air, water, waste and noise issues</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="title">Title</label>
+                <input id="title" type="text" maxlength="160" placeholder="Injured peacock near the park gate" required>
+              </div>
+
+              <div class="field">
+                <label for="description">Description</label>
+                <textarea id="description" maxlength="5000" placeholder="What happened, what you can see, and anything responders should know." required></textarea>
+              </div>
+
+              <div class="row">
+                <div class="field">
+                  <label for="category">Category</label>
+                  <select id="category"></select>
+                </div>
+                <div class="field">
+                  <label for="severity">Severity</label>
+                  <select id="severity">
+                    <option value="low">Low</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="high">High</option>
+                    <option value="critical">Critical</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="tags">Tags (comma separated, optional)</label>
+                <input id="tags" type="text" placeholder="bird, urgent, rescue">
+              </div>
+
+              <div class="field">
+                <label for="image">Photo (optional, max 5 MB)</label>
+                <input id="image" type="file" accept="image/*" capture="environment">
+                <img id="preview" class="hidden" alt="Selected photo preview" style="border-radius:12px;max-height:190px;object-fit:cover;margin-top:8px">
+              </div>
+
+              <button class="btn block" type="submit" id="submitBtn">Submit report</button>
+            </form>
+          </section>
+
+          <aside class="card map-wrap">
+            <div class="map-toolbar">
+              <div class="search"><input id="placeSearch" type="search" placeholder="Search a place"></div>
+              <button class="btn ghost sm" id="searchBtn">Search</button>
+              <button class="btn ghost sm" id="locateBtn">📍 Use my location</button>
+            </div>
+            <div id="map" class="map-canvas" style="height:340px"></div>
+            <div class="card-body">
+              <div class="field">
+                <label for="locationName">Location name</label>
+                <input id="locationName" type="text" placeholder="Auto-filled from the map">
+              </div>
+              <div class="row">
+                <div class="field"><label for="lat">Latitude</label><input id="lat" type="number" step="any" required></div>
+                <div class="field"><label for="lng">Longitude</label><input id="lng" type="number" step="any" required></div>
+              </div>
+              <p class="faint">Tap or drag the pin on the map to set the exact spot.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/add-report.js"></script>
+</body>
+</html>
